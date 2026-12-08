@@ -1,4 +1,5 @@
 ﻿.env
 evidence/
+submitted_log.json
 __pycache__/
 *.pyc
