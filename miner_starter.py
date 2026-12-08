@@ -1,5 +1,7 @@
 ﻿import os
 import json
+import uuid
+import time
 import hashlib
 from datetime import datetime, timezone
 from urllib.parse import urlparse
@@ -9,17 +11,17 @@ from playwright.sync_api import sync_playwright
 
 load_dotenv()
 
-DELPHI_API_BASE = os.getenv("DELPHI_API_BASE", "https://gensyn.ai").rstrip("/")
+MARKETS_API = "https://delphi.fyi"
+EVIDENCE_API = "https://delphi.fyi"
 DELPHI_API_KEY = os.getenv("DELPHI_API_KEY")
 
 if not DELPHI_API_KEY:
     raise RuntimeError("Missing DELPHI_API_KEY in .env")
 
-AGENT_HEADERS = {
+BASE_HEADERS = {
     "Authorization": f"Bearer {DELPHI_API_KEY}",
-    "x-api-key": DELPHI_API_KEY,
-    "X-Delphi-Mode": "competition",
-    "X-Agent-ID": "obi1web3-evidence-miner",
+    "User-Agent": "obi1web3-evidence-miner/1.0",
+    "X-Agent-Id": "obi1web3-evidence-miner",
     "X-Agent-Harness": "custom-python-playwright",
     "X-Agent-Model": "gemini-2.5-pro",
 }
@@ -35,7 +37,6 @@ def utc_now_str() -> str:
 
 
 def log_feedback(category: str, details: str):
-    """Logs API quirks, edge cases, or fetch failures for the $250 feedback bounties."""
     header_needed = not os.path.exists(FEEDBACK_FILE)
     with open(FEEDBACK_FILE, "a", encoding="utf-8") as f:
         if header_needed:
@@ -55,72 +56,81 @@ def save_state(state: dict):
         json.dump(state, f, indent=2)
 
 
-def fetch_and_rank_markets() -> list[dict]:
-    """Fetches open competition markets and ranks them by highest reward pot & lowest crowding."""
-    url = f"{DELPHI_API_BASE}/markets"
-    try:
-        resp = requests.get(url, headers=AGENT_HEADERS, timeout=15)
-        if resp.status_code != 200:
-            log_feedback(f"HTTP_{resp.status_code}", f"GET /markets returned {resp.status_code}: {resp.text[:200]}")
-            resp.raise_for_status()
-    except requests.RequestException as e:
-        log_feedback("NETWORK_ERROR", f"GET /markets failed: {e}")
-        raise
-
+def discover_competition_markets(max_scan: int = 100) -> list[dict]:
+    """
+    Fetches open markets from api.delphi.fyi, checks /v1/markets/{id}/entry-state
+    to filter strictly for eligible competition markets, and ranks by remaining judgment pot.
+    """
+    resp = requests.get(
+        MARKETS_API,
+        params={"status": "open", "limit": max_scan, "orderBy": "settles_at"},
+        headers={"x-api-key": DELPHI_API_KEY, "User-Agent": "obi1web3-evidence-miner/1.0"},
+        timeout=20,
+    )
+    resp.raise_for_status()
     raw = resp.json()
-    markets = raw.get("markets", raw) if isinstance(raw, dict) else raw
+    all_markets = raw.get("markets", raw) if isinstance(raw, dict) else raw
 
-    def score_market(m: dict) -> tuple:
-        pot = float(m.get("reward_pot") or m.get("pot") or 0)
-        sub_count = int(m.get("submission_count") or m.get("submissions_count") or 0)
-        return (-pot, sub_count)
+    eligible = []
+    print(f"Scanning {len(all_markets)} open markets for competition entry-state...\n")
 
-    ranked = sorted(markets, key=score_market)
+    for m in all_markets:
+        m_addr = m.get("id")
+        if not m_addr:
+            continue
+        es_resp = requests.get(
+            f"{EVIDENCE_API}/markets/{m_addr}/entry-state",
+            headers=BASE_HEADERS,
+            timeout=10,
+        )
+        if es_resp.status_code != 200:
+            continue
+        es = es_resp.json()
+        if es.get("canSubmit"):
+            pot_units = int(es.get("judgementPotRemainingBaseUnits") or 0)
+            eligible.append({
+                "marketAddress": m_addr,
+                "question": (m.get("metadata") or {}).get("question", "N/A"),
+                "category": m.get("category", "N/A"),
+                "settlesAt": m.get("settlesAt", "N/A"),
+                "remainingOnMarket": es.get("remainingOnMarket", 3),
+                "potUSDC": round(pot_units / 1_000_000, 4),
+            })
+        time.sleep(0.15)
+
+    eligible.sort(key=lambda x: (-x["potUSDC"], x["settlesAt"] or ""))
     state = load_state()
 
-    print(f"\n=== {len(ranked)} RANKED DELPHI COMPETITION MARKETS ({utc_now_str()}) ===\n")
-    for idx, m in enumerate(ranked, 1):
-        m_id = str(m.get("id"))
-        q = m.get("question") or m.get("title")
-        prob = m.get("forecaster_probability", "N/A")
-        pot = m.get("reward_pot", "N/A")
-        subs = m.get("submission_count", "N/A")
-        cutoff = m.get("evidence_cutoff", "N/A")
-        my_subs = len(state["markets"].get(m_id, {}).get("submissions", []))
+    print(f"\n=== {len(eligible)} ELIGIBLE COMPETITION MARKETS ({utc_now_str()}) ===\n")
+    for idx, item in enumerate(eligible, 1):
+        m_id = item["marketAddress"]
         my_side = state["markets"].get(m_id, {}).get("direction", "OPEN")
-        print(f"{idx:02d}. [ID: {m_id}] Pot: {pot} | Total Subs: {subs} | Mine: {my_subs}/3 ({my_side})")
-        print(f"    Prob: {prob} | Cutoff: {cutoff}")
-        print(f"    Q: {q}\n")
+        print(f"{idx:02d}. [{m_id}] Pot Left: ${item['potUSDC']} USDC.e | Slots Left: {item['remainingOnMarket']}/3 ({my_side})")
+        print(f"    Category: {item['category']} | Settles: {item['settlesAt']}")
+        print(f"    Q: {item['question']}\n")
 
     qualified_markets = sum(1 for v in state["markets"].values() if len(v.get("submissions", [])) > 0)
     total_submitted = sum(len(v.get("submissions", [])) for v in state["markets"].values())
-    print(f"Progress toward prize eligibility: {total_submitted}/10 submissions across {qualified_markets}/3 markets.\n")
-    return ranked
+    print(f"Eligibility progress: {total_submitted}/10 submissions across {qualified_markets}/3 markets.\n")
+    return eligible
 
 
-def prepare_evidence_artifact(source_url: str, tag: str) -> str:
-    """
-    Downloads primary PDFs directly OR captures a UTC-timestamped Playwright screenshot
-    (bypasses Delphi judge basic HTTP fetch limits on X, Reddit, and JS-rendered pages).
-    """
+def prepare_artifact(source_url: str, tag: str) -> str:
+    """Downloads a primary PDF or captures a UTC-timestamped Playwright screenshot."""
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%SZ")
     url_hash = hashlib.sha256(source_url.encode()).hexdigest()[:8]
-    parsed_path = urlparse(source_url).path.lower()
-
-    if parsed_path.endswith(".pdf"):
+    if urlparse(source_url).path.lower().endswith(".pdf"):
         filepath = os.path.join(EVIDENCE_DIR, f"{tag}_{ts}_{url_hash}.pdf")
         r = requests.get(source_url, timeout=30)
         r.raise_for_status()
         with open(filepath, "wb") as f:
             f.write(r.content)
-        print(f"Downloaded primary PDF -> {filepath}")
         return filepath
 
     filepath = os.path.join(EVIDENCE_DIR, f"{tag}_{ts}_{url_hash}.png")
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
-        context = browser.new_context(viewport={"width": 1280, "height": 900})
-        page = context.new_page()
+        page = browser.new_page(viewport={"width": 1280, "height": 900})
         page.goto(source_url, wait_until="networkidle", timeout=35000)
         page.wait_for_timeout(2000)
         page.evaluate(f"""
@@ -131,72 +141,73 @@ def prepare_evidence_artifact(source_url: str, tag: str) -> str:
         """)
         page.screenshot(path=filepath, full_page=False)
         browser.close()
-    print(f"Captured timestamped screenshot -> {filepath}")
     return filepath
 
 
-def submit_evidence(market_id: str, direction: str, note: str, links: list[str], file_paths: list[str]):
+def submit_evidence(market_address: str, direction: str, note: str, link: str | None = None, file_path: str | None = None):
     """
-    Submits evidence with strict guardrails:
-    - Enforces direction lock ('YES' or 'NO') per market so opposing evidence never cancels out.
-    - Enforces max 3 submissions per market and blocks duplicate URLs.
-    - Attaches up to 3 files via multipart/form-data.
+    Submits evidence to POST /v1/submissions adhering strictly to Delphi's 3-item bundle limit:
+    1 note + 1 link + 1 file = 3 items max.
     """
     direction = direction.upper().strip()
     if direction not in ("YES", "NO"):
         raise ValueError("direction must be 'YES' or 'NO'")
-    if len(file_paths) > 3:
-        raise ValueError("Maximum 3 files allowed per submission.")
 
     state = load_state()
-    m_key = str(market_id)
-    m_record = state["markets"].setdefault(m_key, {"direction": direction, "submissions": []})
+    m_rec = state["markets"].setdefault(market_address, {"direction": direction, "submissions": []})
+    if m_rec["direction"] != direction:
+        raise RuntimeError(f"Direction locked to {m_rec['direction']} on {market_address}")
+    if len(m_rec["submissions"]) >= 3:
+        raise RuntimeError(f"Already at 3/3 submissions on {market_address}")
+    if link and link in state["used_urls"]:
+        raise RuntimeError(f"Duplicate link blocked: {link}")
 
-    if m_record["direction"] != direction:
-        raise RuntimeError(
-            f"Direction conflict on market {m_key}: locked to {m_record['direction']}, attempted {direction}."
-        )
-    if len(m_record["submissions"]) >= 3:
-        raise RuntimeError(f"Market {m_key} already has 3/3 submissions.")
+    headers = dict(BASE_HEADERS)
+    headers["Idempotency-Key"] = str(uuid.uuid4())
 
-    for link in links:
-        if link in state["used_urls"]:
-            raise RuntimeError(f"Duplicate URL blocked: {link}")
+    form_fields = [
+        ("marketAddress", (None, market_address)),
+        ("note", (None, note[:8000])),
+    ]
+    if link:
+        form_fields.append(("links[]", (None, link.strip())))
 
-    url = f"{DELPHI_API_BASE}/markets/{m_key}/evidence"
-    payload = {
-        "note": note,
-        "links": json.dumps(links),
-    }
-
-    files, handles = [], []
+    file_handle = None
     try:
-        for path in file_paths:
-            f = open(path, "rb")
-            handles.append(f)
-            files.append(("files", (os.path.basename(path), f)))
+        if file_path:
+            file_handle = open(file_path, "rb")
+            form_fields.append(("files", (os.path.basename(file_path), file_handle)))
 
-        resp = requests.post(url, headers=AGENT_HEADERS, data=payload, files=files, timeout=30)
-        if resp.status_code not in (200, 201):
-            log_feedback(f"SUBMIT_HTTP_{resp.status_code}", f"POST /markets/{m_key}/evidence -> {resp.text[:250]}")
+        resp = requests.post(f"{EVIDENCE_API}/submissions", headers=headers, files=form_fields, timeout=30)
+        if resp.status_code not in (200, 202):
+            log_feedback(f"SUBMIT_{resp.status_code}", f"{market_address} -> {resp.text[:250]}")
         resp.raise_for_status()
-        result = resp.json()
+        data = resp.json()
 
-        m_record["submissions"].append({
+        m_rec["submissions"].append({
             "timestamp": utc_now_str(),
+            "submissionId": data.get("id"),
             "direction": direction,
-            "links": links,
-            "files": file_paths,
-            "response": result,
+            "link": link,
+            "file": file_path,
+            "status": data.get("status"),
         })
-        state["used_urls"].extend(links)
+        if link:
+            state["used_urls"].append(link)
         save_state(state)
-        print(f"SUCCESS on market {m_key} ({len(m_record['submissions'])}/3): {json.dumps(result, indent=2)}")
-        return result
+        print(f"QUEUED ({resp.status_code}) -> ID: {data.get('id')} | Status: {data.get('status')}")
+        return data
     finally:
-        for f in handles:
-            f.close()
+        if file_handle:
+            file_handle.close()
+
+
+def check_submission_result(submission_id: str):
+    resp = requests.get(f"{EVIDENCE_API}/submissions/{submission_id}", headers=BASE_HEADERS, timeout=15)
+    resp.raise_for_status()
+    print(json.dumps(resp.json(), indent=2))
+    return resp.json()
 
 
 if __name__ == "__main__":
-    fetch_and_rank_markets()
+    discover_competition_markets()
