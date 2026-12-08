@@ -3,3 +3,5 @@ evidence/
 submitted_log.json
 __pycache__/
 *.pyc
+
+official_sdk/

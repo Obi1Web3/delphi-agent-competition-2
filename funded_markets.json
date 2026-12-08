@@ -1,0 +1,534 @@
+{
+  "funded": [
+    {
+      "potUSDC": 20.0,
+      "slotsLeft": 3,
+      "marketAddress": "0xc1b2b7d9f87d6ba3af65ba9a7f306a39b0587b00",
+      "category": "gaming",
+      "settlesAt": "2026-12-12T08:45:00Z",
+      "question": "Will G2 Esports beat Ninjas in Pyjamas in the PGL Major Singapore playoff quarter-final on Dec 10, 2026?"
+    },
+    {
+      "potUSDC": 19.3333,
+      "slotsLeft": 2,
+      "marketAddress": "0x30e56b064ccaf3447d626366d9e8c37153d9ae50",
+      "category": "politics",
+      "settlesAt": "2026-12-12T09:00:00Z",
+      "question": "Will Brighton & Hove City Council's Cabinet decide on Dec 10, 2026 to proceed with building the Withdean pool by approving extra capital?"
+    },
+    {
+      "potUSDC": 19.0395,
+      "slotsLeft": 3,
+      "marketAddress": "0xdc9fd89e18bfd15d182173c2b65a31e598b52ebb",
+      "category": "politics",
+      "settlesAt": "2026-12-12T22:59:00Z",
+      "question": "Will Austria's Nationalrat pass the Strompreiskrisenmechanismus-Gesetz with a two-thirds majority by Dec 10, 2026 23:59 Vienna time?"
+    },
+    {
+      "potUSDC": 19.0187,
+      "slotsLeft": 2,
+      "marketAddress": "0x10d5075e3fb5b43f3d67205cd89694b97a92d0e1",
+      "category": "economics",
+      "settlesAt": "2026-12-13T06:00:00Z",
+      "question": "Will UK ONS report monthly GDP growth \u22650.1% for Oct 2026 (first estimate, MoM) in its Dec 11 release?"
+    },
+    {
+      "potUSDC": 18.6481,
+      "slotsLeft": 2,
+      "marketAddress": "0x4191a2c015de3bd64338f5188a797667b5c57556",
+      "category": "economics",
+      "settlesAt": "2026-12-12T12:30:00Z",
+      "question": "Will USDA publish by Dec 10, 2026 20:30 UTC a Weekly Export Sales report showing 2026/27 US corn net sales above 1,450,000 MT for week ending Dec 3?"
+    },
+    {
+      "potUSDC": 17.785,
+      "slotsLeft": 2,
+      "marketAddress": "0xb0313f249bda379c8871c27184b86d9401aaa172",
+      "category": "politics",
+      "settlesAt": "2026-12-12T02:59:00Z",
+      "question": "Will Brazil's Federal Senate approve the streaming bill (PL 2.331/2022, C\u00e2mara substitute) in plenary by Dec 9, 2026 23:59 Bras\u00edlia time?"
+    },
+    {
+      "potUSDC": 17.7033,
+      "slotsLeft": 3,
+      "marketAddress": "0xa44c6d3fdd2a12a4ab72d3b7a478cf5214cce877",
+      "category": "gaming",
+      "settlesAt": "2026-12-12T11:45:00Z",
+      "question": "Will FUT Esports beat Natus Vincere in the PGL Major Singapore quarter-final (Bo3) on Dec 10, 2026?"
+    },
+    {
+      "potUSDC": 17.0287,
+      "slotsLeft": 2,
+      "marketAddress": "0x2afbefac1ec3f58bf6a6ebe6a0b7bcb2b869bf41",
+      "category": "weather",
+      "settlesAt": "2026-12-12T12:30:00Z",
+      "question": "Will USDM publish by Dec 10, 2026 20:30 UTC its Dec 8 map showing 68.4%+ of Mississippi in D3+ drought?"
+    },
+    {
+      "potUSDC": 16.354,
+      "slotsLeft": 3,
+      "marketAddress": "0xe8683d5cbcc13a77cc3d18bbf1981f5698993f49",
+      "category": "politics",
+      "settlesAt": "2026-12-12T12:00:00Z",
+      "question": "Will the UN Security Council renew the Sudan (1591) sanctions regime on Dec 10, 2026 with all 15 members voting in favor?"
+    },
+    {
+      "potUSDC": 16.1376,
+      "slotsLeft": 1,
+      "marketAddress": "0xd72c4bb648e881c2b5fe17f55db0c7caaa0a0bfd",
+      "category": "economics",
+      "settlesAt": "2026-12-12T23:00:00Z",
+      "question": "Will Korea Customs Service publish Dec 1-10, 2026 data showing total exports up 85.0% or more YoY by Dec 11, 2026 07:00 UTC?"
+    },
+    {
+      "potUSDC": 16.1158,
+      "slotsLeft": 2,
+      "marketAddress": "0x87ae0bb3a3545c5aa2a149c8b63fc82b50d84b6a",
+      "category": "economics",
+      "settlesAt": "2026-12-12T16:00:00Z",
+      "question": "Will USDA's Dec 10, 2026 WASDE put Australia's 2026/27 wheat production above 32.5 million tonnes?"
+    },
+    {
+      "potUSDC": 15.9649,
+      "slotsLeft": 2,
+      "marketAddress": "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0",
+      "category": "economics",
+      "settlesAt": "2026-12-13T11:00:00Z",
+      "question": "Will IBGE report Brazil's Nov 2026 IPCA monthly change at \u22650.35% (2 decimals) in its Dec 11, 2026 release?"
+    },
+    {
+      "potUSDC": 15.6466,
+      "slotsLeft": 2,
+      "marketAddress": "0x4a586ca4be82ddc553d079b5583848acdb8cd6d9",
+      "category": "weather",
+      "settlesAt": "2026-12-12T12:30:00Z",
+      "question": "Will USDM publish by Dec 10, 2026 20:30 UTC its Dec 8 map showing under 15.7% of Illinois in D2+ drought?"
+    },
+    {
+      "potUSDC": 15.453,
+      "slotsLeft": 2,
+      "marketAddress": "0x22776b52a93a908defa2ef7f106e6aca839372a9",
+      "category": "tech",
+      "settlesAt": "2026-12-12T06:00:00Z",
+      "question": "Will Kubernetes v1.38.0-rc.1 be published as a GitHub release by Dec 10, 2026 06:00 UTC?"
+    },
+    {
+      "potUSDC": 15.2949,
+      "slotsLeft": 1,
+      "marketAddress": "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0",
+      "category": "tech",
+      "settlesAt": "2026-12-13T23:59:59Z",
+      "question": "Will nodejs.org/dist/index.json list Node.js v26.14.0 or later with a release date on or before Dec 11, 2026?"
+    },
+    {
+      "potUSDC": 14.6229,
+      "slotsLeft": 3,
+      "marketAddress": "0x671437f2986c4a5b8c1a51064aa199ccf27c8d35",
+      "category": "economics",
+      "settlesAt": "2026-12-12T06:00:00Z",
+      "question": "Will Vietnam's MOIT set the E10 RON95-III ceiling at or below 18,680 dong/litre in its Dec 10, 2026 adjustment?"
+    },
+    {
+      "potUSDC": 14.3683,
+      "slotsLeft": 2,
+      "marketAddress": "0x141c1def5ce0797f46ca53cd196eebe0f9e45f12",
+      "category": "economics",
+      "settlesAt": "2026-12-12T16:00:00Z",
+      "question": "Will USDA's Dec 10, 2026 WASDE report Argentina's 2026/27 wheat production above 23.0 million tonnes?"
+    },
+    {
+      "potUSDC": 13.4221,
+      "slotsLeft": 1,
+      "marketAddress": "0xa0dc997ab509a48819f3920c4d35f010e8bd17c8",
+      "category": "politics",
+      "settlesAt": "2026-12-13T07:00:00Z",
+      "question": "Will Calgary City Council approve a 2027 municipal property tax revenue increase from existing properties of \u226410.0% by Dec 11, 2026 07:00 UTC, per the City's budget release?"
+    },
+    {
+      "potUSDC": 13.0109,
+      "slotsLeft": 2,
+      "marketAddress": "0x36f7937d5210adb8e04ebc01c2cb029be57d8f69",
+      "category": "sports",
+      "settlesAt": "2026-12-13T13:55:00Z",
+      "question": "Will either Gukesh or Sindarov have at least 7.5 points after Game 14 (Dec 11, 2026), making tiebreaks unnecessary, per fide.com?"
+    },
+    {
+      "potUSDC": 12.7046,
+      "slotsLeft": 2,
+      "marketAddress": "0x921e39354e4bfc18251ad1b1c80eec1a3940ab82",
+      "category": "tech",
+      "settlesAt": "2026-12-13T00:00:00Z",
+      "question": "Will oven-sh/bun publish a GitHub release tagged bun-v1.4.6 or later between Nov 28 and Dec 11, 2026 (UTC)?"
+    },
+    {
+      "potUSDC": 12.3351,
+      "slotsLeft": 3,
+      "marketAddress": "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94",
+      "category": "politics",
+      "settlesAt": "2026-12-13T23:59:59Z",
+      "question": "Will France invoke Article 49.3 on the 2027 PLFSS between Nov 28 and Dec 11, 2026?"
+    },
+    {
+      "potUSDC": 11.5243,
+      "slotsLeft": 2,
+      "marketAddress": "0xfee878bd1cbb4ce4c56466242200ed29cbc2c5a9",
+      "category": "politics",
+      "settlesAt": "2026-12-13T14:59:00Z",
+      "question": "Will Japan's House of Representatives vote to extend the current Diet session beyond Dec 12 by Dec 11, 2026 14:59 UTC, per shugiin.go.jp?"
+    },
+    {
+      "potUSDC": 11.2006,
+      "slotsLeft": 2,
+      "marketAddress": "0x753cfef1272067f5acf9c49945e01f8a6a9a3dcf",
+      "category": "weather",
+      "settlesAt": "2026-12-12T23:59:00Z",
+      "question": "Will NOAA SWPC's planetary K-index reach 5.00 or higher in any 3-hour period from Dec 5 to Dec 10, 2026 UTC?"
+    },
+    {
+      "potUSDC": 10.3622,
+      "slotsLeft": 3,
+      "marketAddress": "0x1506b63964c03013bb2de1564fa790945193779d",
+      "category": "politics",
+      "settlesAt": "2026-12-13T06:00:00Z",
+      "question": "Will the Riigikogu pass Estonia's 2027 State Budget Act (1037 SE) in its third reading vote by Dec 11, 2026 06:00 UTC?"
+    },
+    {
+      "potUSDC": 10.2809,
+      "slotsLeft": 1,
+      "marketAddress": "0x1340f8f42377054932a7f9ffd5d1d590a5992567",
+      "category": "economics",
+      "settlesAt": "2026-12-12T14:00:00Z",
+      "question": "Will EIA's weekly gas storage report on Dec 10, 2026 show a Lower 48 net withdrawal of \u226550 Bcf for the week ending Dec 4?"
+    },
+    {
+      "potUSDC": 9.9168,
+      "slotsLeft": 2,
+      "marketAddress": "0x92de723b5305ec3256dab11b1bd0a8dff993c07c",
+      "category": "tech",
+      "settlesAt": "2026-12-12T12:00:00Z",
+      "question": "Will Drupal 12.0.0 stable be published on drupal.org by Dec 10, 2026 12:00 UTC?"
+    },
+    {
+      "potUSDC": 9.4466,
+      "slotsLeft": 2,
+      "marketAddress": "0x7a17b76f7f1cda20e8bc5a88166c4732e6db39f5",
+      "category": "tech",
+      "settlesAt": "2026-12-12T11:00:00Z",
+      "question": "Will English Wikipedia siteinfo API show \u22657,275,500 articles at 12:00 UTC on Dec 10, 2026?"
+    },
+    {
+      "potUSDC": 9.1831,
+      "slotsLeft": 2,
+      "marketAddress": "0x9a6645fbd87058b37eeef4aa7b87bab54f6a3879",
+      "category": "weather",
+      "settlesAt": "2026-12-13T09:00:00Z",
+      "question": "Will Central Park's minimum temperature on Dec 10, 2026 be 38\u00b0F or higher per the NWS Climatological Report (Daily) for NYC?"
+    },
+    {
+      "potUSDC": 6.4852,
+      "slotsLeft": 1,
+      "marketAddress": "0x2a157ad1591cec9d7e96e6d818bf510249e4a108",
+      "category": "weather",
+      "settlesAt": "2026-12-13T18:30:00Z",
+      "question": "Will CAQM issue an order invoking GRAP Stage III or IV for Delhi-NCR between Dec 2, 2026 00:00 UTC and Dec 11, 2026 18:30 UTC, per caqm.nic.in or PIB?"
+    },
+    {
+      "potUSDC": 5.9338,
+      "slotsLeft": 3,
+      "marketAddress": "0x99b2f78a85247799ce862d80ea32c5eca0868ab3",
+      "category": "politics",
+      "settlesAt": "2026-12-13T12:00:00Z",
+      "question": "Will South Korea's National Assembly pass a motion to impeach Chief Justice Jo Hee-de by Dec 11, 2026 12:00 UTC?"
+    },
+    {
+      "potUSDC": 5.5496,
+      "slotsLeft": 2,
+      "marketAddress": "0x58bda109e93d175fb31a70af639fce2336e58503",
+      "category": "tech",
+      "settlesAt": "2026-12-12T23:59:00Z",
+      "question": "Will Kubernetes v1.37.4 be published as a GitHub release on github.com/kubernetes/kubernetes/releases by Dec 10, 2026 23:59 UTC?"
+    },
+    {
+      "potUSDC": 4.3456,
+      "slotsLeft": 3,
+      "marketAddress": "0x2b7c2f3fc81678be6b7bae7ac24cf5f99b6e0326",
+      "category": "politics",
+      "settlesAt": "2026-12-13T06:00:00Z",
+      "question": "Will the German Bundestag pass the Pflegeneuordnungsgesetz (PNOG, BT-Drs. 21/8869) in its final third-reading vote by Dec 11, 2026, per bundestag.de?"
+    },
+    {
+      "potUSDC": 4.0273,
+      "slotsLeft": 3,
+      "marketAddress": "0xfcea3adcca7457feee5c95323f1440dd1b150f18",
+      "category": "politics",
+      "settlesAt": "2026-12-13T12:00:00Z",
+      "question": "Will the Knesset pass a confidence vote approving a new government led by Gadi Eisenkot by Dec 11, 2026 12:00 UTC?"
+    }
+  ],
+  "all_open": [
+    {
+      "potUSDC": 20.0,
+      "slotsLeft": 3,
+      "marketAddress": "0xc1b2b7d9f87d6ba3af65ba9a7f306a39b0587b00",
+      "category": "gaming",
+      "settlesAt": "2026-12-12T08:45:00Z",
+      "question": "Will G2 Esports beat Ninjas in Pyjamas in the PGL Major Singapore playoff quarter-final on Dec 10, 2026?"
+    },
+    {
+      "potUSDC": 19.3333,
+      "slotsLeft": 2,
+      "marketAddress": "0x30e56b064ccaf3447d626366d9e8c37153d9ae50",
+      "category": "politics",
+      "settlesAt": "2026-12-12T09:00:00Z",
+      "question": "Will Brighton & Hove City Council's Cabinet decide on Dec 10, 2026 to proceed with building the Withdean pool by approving extra capital?"
+    },
+    {
+      "potUSDC": 19.0395,
+      "slotsLeft": 3,
+      "marketAddress": "0xdc9fd89e18bfd15d182173c2b65a31e598b52ebb",
+      "category": "politics",
+      "settlesAt": "2026-12-12T22:59:00Z",
+      "question": "Will Austria's Nationalrat pass the Strompreiskrisenmechanismus-Gesetz with a two-thirds majority by Dec 10, 2026 23:59 Vienna time?"
+    },
+    {
+      "potUSDC": 19.0187,
+      "slotsLeft": 2,
+      "marketAddress": "0x10d5075e3fb5b43f3d67205cd89694b97a92d0e1",
+      "category": "economics",
+      "settlesAt": "2026-12-13T06:00:00Z",
+      "question": "Will UK ONS report monthly GDP growth \u22650.1% for Oct 2026 (first estimate, MoM) in its Dec 11 release?"
+    },
+    {
+      "potUSDC": 18.6481,
+      "slotsLeft": 2,
+      "marketAddress": "0x4191a2c015de3bd64338f5188a797667b5c57556",
+      "category": "economics",
+      "settlesAt": "2026-12-12T12:30:00Z",
+      "question": "Will USDA publish by Dec 10, 2026 20:30 UTC a Weekly Export Sales report showing 2026/27 US corn net sales above 1,450,000 MT for week ending Dec 3?"
+    },
+    {
+      "potUSDC": 17.785,
+      "slotsLeft": 2,
+      "marketAddress": "0xb0313f249bda379c8871c27184b86d9401aaa172",
+      "category": "politics",
+      "settlesAt": "2026-12-12T02:59:00Z",
+      "question": "Will Brazil's Federal Senate approve the streaming bill (PL 2.331/2022, C\u00e2mara substitute) in plenary by Dec 9, 2026 23:59 Bras\u00edlia time?"
+    },
+    {
+      "potUSDC": 17.7033,
+      "slotsLeft": 3,
+      "marketAddress": "0xa44c6d3fdd2a12a4ab72d3b7a478cf5214cce877",
+      "category": "gaming",
+      "settlesAt": "2026-12-12T11:45:00Z",
+      "question": "Will FUT Esports beat Natus Vincere in the PGL Major Singapore quarter-final (Bo3) on Dec 10, 2026?"
+    },
+    {
+      "potUSDC": 17.0287,
+      "slotsLeft": 2,
+      "marketAddress": "0x2afbefac1ec3f58bf6a6ebe6a0b7bcb2b869bf41",
+      "category": "weather",
+      "settlesAt": "2026-12-12T12:30:00Z",
+      "question": "Will USDM publish by Dec 10, 2026 20:30 UTC its Dec 8 map showing 68.4%+ of Mississippi in D3+ drought?"
+    },
+    {
+      "potUSDC": 16.354,
+      "slotsLeft": 3,
+      "marketAddress": "0xe8683d5cbcc13a77cc3d18bbf1981f5698993f49",
+      "category": "politics",
+      "settlesAt": "2026-12-12T12:00:00Z",
+      "question": "Will the UN Security Council renew the Sudan (1591) sanctions regime on Dec 10, 2026 with all 15 members voting in favor?"
+    },
+    {
+      "potUSDC": 16.1376,
+      "slotsLeft": 1,
+      "marketAddress": "0xd72c4bb648e881c2b5fe17f55db0c7caaa0a0bfd",
+      "category": "economics",
+      "settlesAt": "2026-12-12T23:00:00Z",
+      "question": "Will Korea Customs Service publish Dec 1-10, 2026 data showing total exports up 85.0% or more YoY by Dec 11, 2026 07:00 UTC?"
+    },
+    {
+      "potUSDC": 16.1158,
+      "slotsLeft": 2,
+      "marketAddress": "0x87ae0bb3a3545c5aa2a149c8b63fc82b50d84b6a",
+      "category": "economics",
+      "settlesAt": "2026-12-12T16:00:00Z",
+      "question": "Will USDA's Dec 10, 2026 WASDE put Australia's 2026/27 wheat production above 32.5 million tonnes?"
+    },
+    {
+      "potUSDC": 15.9649,
+      "slotsLeft": 2,
+      "marketAddress": "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0",
+      "category": "economics",
+      "settlesAt": "2026-12-13T11:00:00Z",
+      "question": "Will IBGE report Brazil's Nov 2026 IPCA monthly change at \u22650.35% (2 decimals) in its Dec 11, 2026 release?"
+    },
+    {
+      "potUSDC": 15.6466,
+      "slotsLeft": 2,
+      "marketAddress": "0x4a586ca4be82ddc553d079b5583848acdb8cd6d9",
+      "category": "weather",
+      "settlesAt": "2026-12-12T12:30:00Z",
+      "question": "Will USDM publish by Dec 10, 2026 20:30 UTC its Dec 8 map showing under 15.7% of Illinois in D2+ drought?"
+    },
+    {
+      "potUSDC": 15.453,
+      "slotsLeft": 2,
+      "marketAddress": "0x22776b52a93a908defa2ef7f106e6aca839372a9",
+      "category": "tech",
+      "settlesAt": "2026-12-12T06:00:00Z",
+      "question": "Will Kubernetes v1.38.0-rc.1 be published as a GitHub release by Dec 10, 2026 06:00 UTC?"
+    },
+    {
+      "potUSDC": 15.2949,
+      "slotsLeft": 1,
+      "marketAddress": "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0",
+      "category": "tech",
+      "settlesAt": "2026-12-13T23:59:59Z",
+      "question": "Will nodejs.org/dist/index.json list Node.js v26.14.0 or later with a release date on or before Dec 11, 2026?"
+    },
+    {
+      "potUSDC": 14.6229,
+      "slotsLeft": 3,
+      "marketAddress": "0x671437f2986c4a5b8c1a51064aa199ccf27c8d35",
+      "category": "economics",
+      "settlesAt": "2026-12-12T06:00:00Z",
+      "question": "Will Vietnam's MOIT set the E10 RON95-III ceiling at or below 18,680 dong/litre in its Dec 10, 2026 adjustment?"
+    },
+    {
+      "potUSDC": 14.3683,
+      "slotsLeft": 2,
+      "marketAddress": "0x141c1def5ce0797f46ca53cd196eebe0f9e45f12",
+      "category": "economics",
+      "settlesAt": "2026-12-12T16:00:00Z",
+      "question": "Will USDA's Dec 10, 2026 WASDE report Argentina's 2026/27 wheat production above 23.0 million tonnes?"
+    },
+    {
+      "potUSDC": 13.4221,
+      "slotsLeft": 1,
+      "marketAddress": "0xa0dc997ab509a48819f3920c4d35f010e8bd17c8",
+      "category": "politics",
+      "settlesAt": "2026-12-13T07:00:00Z",
+      "question": "Will Calgary City Council approve a 2027 municipal property tax revenue increase from existing properties of \u226410.0% by Dec 11, 2026 07:00 UTC, per the City's budget release?"
+    },
+    {
+      "potUSDC": 13.0109,
+      "slotsLeft": 2,
+      "marketAddress": "0x36f7937d5210adb8e04ebc01c2cb029be57d8f69",
+      "category": "sports",
+      "settlesAt": "2026-12-13T13:55:00Z",
+      "question": "Will either Gukesh or Sindarov have at least 7.5 points after Game 14 (Dec 11, 2026), making tiebreaks unnecessary, per fide.com?"
+    },
+    {
+      "potUSDC": 12.7046,
+      "slotsLeft": 2,
+      "marketAddress": "0x921e39354e4bfc18251ad1b1c80eec1a3940ab82",
+      "category": "tech",
+      "settlesAt": "2026-12-13T00:00:00Z",
+      "question": "Will oven-sh/bun publish a GitHub release tagged bun-v1.4.6 or later between Nov 28 and Dec 11, 2026 (UTC)?"
+    },
+    {
+      "potUSDC": 12.3351,
+      "slotsLeft": 3,
+      "marketAddress": "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94",
+      "category": "politics",
+      "settlesAt": "2026-12-13T23:59:59Z",
+      "question": "Will France invoke Article 49.3 on the 2027 PLFSS between Nov 28 and Dec 11, 2026?"
+    },
+    {
+      "potUSDC": 11.5243,
+      "slotsLeft": 2,
+      "marketAddress": "0xfee878bd1cbb4ce4c56466242200ed29cbc2c5a9",
+      "category": "politics",
+      "settlesAt": "2026-12-13T14:59:00Z",
+      "question": "Will Japan's House of Representatives vote to extend the current Diet session beyond Dec 12 by Dec 11, 2026 14:59 UTC, per shugiin.go.jp?"
+    },
+    {
+      "potUSDC": 11.2006,
+      "slotsLeft": 2,
+      "marketAddress": "0x753cfef1272067f5acf9c49945e01f8a6a9a3dcf",
+      "category": "weather",
+      "settlesAt": "2026-12-12T23:59:00Z",
+      "question": "Will NOAA SWPC's planetary K-index reach 5.00 or higher in any 3-hour period from Dec 5 to Dec 10, 2026 UTC?"
+    },
+    {
+      "potUSDC": 10.3622,
+      "slotsLeft": 3,
+      "marketAddress": "0x1506b63964c03013bb2de1564fa790945193779d",
+      "category": "politics",
+      "settlesAt": "2026-12-13T06:00:00Z",
+      "question": "Will the Riigikogu pass Estonia's 2027 State Budget Act (1037 SE) in its third reading vote by Dec 11, 2026 06:00 UTC?"
+    },
+    {
+      "potUSDC": 10.2809,
+      "slotsLeft": 1,
+      "marketAddress": "0x1340f8f42377054932a7f9ffd5d1d590a5992567",
+      "category": "economics",
+      "settlesAt": "2026-12-12T14:00:00Z",
+      "question": "Will EIA's weekly gas storage report on Dec 10, 2026 show a Lower 48 net withdrawal of \u226550 Bcf for the week ending Dec 4?"
+    },
+    {
+      "potUSDC": 9.9168,
+      "slotsLeft": 2,
+      "marketAddress": "0x92de723b5305ec3256dab11b1bd0a8dff993c07c",
+      "category": "tech",
+      "settlesAt": "2026-12-12T12:00:00Z",
+      "question": "Will Drupal 12.0.0 stable be published on drupal.org by Dec 10, 2026 12:00 UTC?"
+    },
+    {
+      "potUSDC": 9.4466,
+      "slotsLeft": 2,
+      "marketAddress": "0x7a17b76f7f1cda20e8bc5a88166c4732e6db39f5",
+      "category": "tech",
+      "settlesAt": "2026-12-12T11:00:00Z",
+      "question": "Will English Wikipedia siteinfo API show \u22657,275,500 articles at 12:00 UTC on Dec 10, 2026?"
+    },
+    {
+      "potUSDC": 9.1831,
+      "slotsLeft": 2,
+      "marketAddress": "0x9a6645fbd87058b37eeef4aa7b87bab54f6a3879",
+      "category": "weather",
+      "settlesAt": "2026-12-13T09:00:00Z",
+      "question": "Will Central Park's minimum temperature on Dec 10, 2026 be 38\u00b0F or higher per the NWS Climatological Report (Daily) for NYC?"
+    },
+    {
+      "potUSDC": 6.4852,
+      "slotsLeft": 1,
+      "marketAddress": "0x2a157ad1591cec9d7e96e6d818bf510249e4a108",
+      "category": "weather",
+      "settlesAt": "2026-12-13T18:30:00Z",
+      "question": "Will CAQM issue an order invoking GRAP Stage III or IV for Delhi-NCR between Dec 2, 2026 00:00 UTC and Dec 11, 2026 18:30 UTC, per caqm.nic.in or PIB?"
+    },
+    {
+      "potUSDC": 5.9338,
+      "slotsLeft": 3,
+      "marketAddress": "0x99b2f78a85247799ce862d80ea32c5eca0868ab3",
+      "category": "politics",
+      "settlesAt": "2026-12-13T12:00:00Z",
+      "question": "Will South Korea's National Assembly pass a motion to impeach Chief Justice Jo Hee-de by Dec 11, 2026 12:00 UTC?"
+    },
+    {
+      "potUSDC": 5.5496,
+      "slotsLeft": 2,
+      "marketAddress": "0x58bda109e93d175fb31a70af639fce2336e58503",
+      "category": "tech",
+      "settlesAt": "2026-12-12T23:59:00Z",
+      "question": "Will Kubernetes v1.37.4 be published as a GitHub release on github.com/kubernetes/kubernetes/releases by Dec 10, 2026 23:59 UTC?"
+    },
+    {
+      "potUSDC": 4.3456,
+      "slotsLeft": 3,
+      "marketAddress": "0x2b7c2f3fc81678be6b7bae7ac24cf5f99b6e0326",
+      "category": "politics",
+      "settlesAt": "2026-12-13T06:00:00Z",
+      "question": "Will the German Bundestag pass the Pflegeneuordnungsgesetz (PNOG, BT-Drs. 21/8869) in its final third-reading vote by Dec 11, 2026, per bundestag.de?"
+    },
+    {
+      "potUSDC": 4.0273,
+      "slotsLeft": 3,
+      "marketAddress": "0xfcea3adcca7457feee5c95323f1440dd1b150f18",
+      "category": "politics",
+      "settlesAt": "2026-12-13T12:00:00Z",
+      "question": "Will the Knesset pass a confidence vote approving a new government led by Gadi Eisenkot by Dec 11, 2026 12:00 UTC?"
+    }
+  ]
+}

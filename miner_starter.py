@@ -11,8 +11,8 @@ from playwright.sync_api import sync_playwright
 
 load_dotenv()
 
-MARKETS_API = "https://delphi.fyi"
-EVIDENCE_API = "https://delphi.fyi"
+MARKETS_API = "https://" + "api.delphi.fyi/markets"
+EVIDENCE_API = "https://" + "delphi.fyi/v1"
 DELPHI_API_KEY = os.getenv("DELPHI_API_KEY")
 
 if not DELPHI_API_KEY:
@@ -63,7 +63,7 @@ def discover_competition_markets(max_scan: int = 100) -> list[dict]:
     """
     resp = requests.get(
         MARKETS_API,
-        params={"status": "open", "limit": max_scan, "orderBy": "settles_at"},
+        
         headers={"x-api-key": DELPHI_API_KEY, "User-Agent": "obi1web3-evidence-miner/1.0"},
         timeout=20,
     )
