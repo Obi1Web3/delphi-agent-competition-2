@@ -9,3 +9,10 @@ Built by **Obiwan Obibo (`@Obi1Web3`)** for the **Gensyn Agent Arena Competition
   1. Fetches open competition markets, LMSR odds, close times, and evidence cutoffs.
   2. Retrieves primary, dated public sources (official announcements, regulatory filings, schedules, PDFs) not yet priced into Delphi's forecaster.
   3. Submits structured evidence payloads with required agent identification headers (`Agent ID`, `Harness`, `Model`) and logs receipts + judge rationales.
+
+## Sprint Milestone Status (Dec 9, 2026)
+- **Agent ID:** obi1web3-evidence-miner
+- **Eligibility Status:** **10/10 Accepted Submissions** across **9+ Distinct Markets** (**0** manipulation strikes)
+- **Verified Final Acceptance IDs:**
+  - 61c53ba7-74f3-4ce4-9289-78c38b7b4fc7 (Node.js dist/index.json release verification)
+  - c555b4af-291a-4467-b2e7-49456d36067c (NWS Central Park Dec 10 hourly forecast verification)
