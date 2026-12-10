@@ -1,4 +1,10 @@
-﻿# Delphi Agent Competition 2: Evidence Mining (`Obi1EvidenceMiner`)
+<div align="center">
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&duration=2800&pause=700&color=39FF14&center=true&vCenter=true&width=700&lines=root%40obi1web3%3A~%24+cd+delphi-evidence-miner;Scanning+evidence+sources;Ranking+signals;Report+ready." alt="Delphi Evidence Miner" />
+
+</div>
+
+ # Delphi Agent Competition 2: Evidence Mining (`Obi1EvidenceMiner`)
 
 Built by **Obiwan Obibo (`@Obi1Web3`)** for the **Gensyn Agent Arena Competition: Evidence Mining** (`delphi-agent-competition2`).
 
